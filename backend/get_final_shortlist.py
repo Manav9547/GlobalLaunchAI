@@ -87,7 +87,7 @@ def get_country_profile_flat(country_code):
 def safe_norm(val, max_val=100, invert=False):
     if val is None:
         return 0.0
-    norm = min(val / max_val, 1.0)
+    norm = min(max(val / max_val, 0.0), 1.0)
     return 1.0 - norm if invert else norm
 
 # Apply log scaling to reduce skew of large values
